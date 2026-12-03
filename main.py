@@ -1,10 +1,11 @@
 import funciones
 import funciones_sql
 import conexion
+from colores import VERDE,ROJO
 
 
 USUARIO= "admin"  # Usuario para ingresar   
-CONTRASEÑA="1234" # Contraseña para ingresar        
+CONTRASEÑA="1234" # Cx ontraseña para ingresar        
 INTENTOS_LOGIN_PERMITIDOS= 3 #Intentos para el login
 CATEGORIAS=["almacen","lacteos","carniceria","verduleria","limpieza"] #Categorís validas
 
@@ -13,14 +14,16 @@ def main():
     if usuario_validado:
         conexion.crear_tabla()
         while True:
+            print("💻 SGP")
             opcion= input("""Bienvenido al sistema de gestion de productos!!! Ingrese una opción para continuar:
-            1 - Nuevo producto
-            2 - Buscar producto
-            3 - Eliminar producto
-            4-  Eliminar todos los productos
-            5 - Listar productos
-            6 - Actualizar producto
-            7 - Salir \n\n""")
+            1 - ➕ Nuevo producto
+            2 - 🔍 Buscar producto
+            3 - ➖ Eliminar producto
+            4-  ❌ Eliminar todos los productos
+            5 - 📁 Listar productos
+            6 - 🔁 Actualizar producto
+            7 - 📂 Reporte de stock
+            8 - Salir \n\n""")
             if opcion=="1": 
                 funciones.agregar_producto(CATEGORIAS) 
             elif opcion == "2": 
@@ -36,10 +39,12 @@ def main():
             elif opcion=="6": 
                 funciones.actualizar_producto(CATEGORIAS)
             elif opcion=="7":
+                funciones.reporte_stock()
+            elif opcion=="8":
                 print("Gracias por utilizar el programa!\n")
                 break
             else:
-                print("Opción inválida. Por favor, intente nuevamente.\n")
+                print(f"{ROJO}Opción inválida. Por favor, intente nuevamente.\n")
                 continue
             
     else:

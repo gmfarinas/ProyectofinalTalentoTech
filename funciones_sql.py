@@ -40,6 +40,29 @@ def buscar_registro_id(id_producto):
 
     return producto
 
+def buscar_id_nombre(nombre):
+    conexion = conectar()
+    try:
+        cursor = conexion.cursor()
+        cursor.execute("""
+            SELECT id FROM productos
+            WHERE nombre = ?
+        """, (nombre,))
+
+        resultado = cursor.fetchone()
+
+        if resultado:
+            return resultado[0]
+
+        return None
+
+    except sqlite3.Error as error:
+        print(f"Error al buscar el producto: {error}")
+        return None
+
+    finally:
+        conexion.close()
+
 def buscar_registro_nombre(nombre):
     conexion=conectar()
     try:
@@ -109,6 +132,7 @@ def eliminar_registro(id):
         """,(id,))
 
         conexion.commit()
+        return cursor.rowcount>0
     except sqlite3.Error as error:
         conexion.rollback()
         print(error)
@@ -213,6 +237,7 @@ def actualizar_registro_cantidad(id,nueva_cantidad):
         conexion.close()
 
 def actualizar_registro_categoria(id,nueva_categoria):
+
     conexion=conectar()
     try:
         
@@ -228,5 +253,22 @@ def actualizar_registro_categoria(id,nueva_categoria):
     except sqlite3.Error as error:
         conexion.rollback()
         print(error)
+    finally:
+        conexion.close()
+
+def obtener_registros_stock(limite):
+    try:
+        conexion=conectar()
+        cursor=conexion.cursor()
+
+        cursor.execute("""
+            SELECT * FROM productos
+            WHERE cantidad <= ?
+            ORDER BY cantidad ASC, id ASC
+            """,(limite,))
+        return cursor.fetchall()
+    except sqlite3.Error as error:
+        print(f"Error al generar el reporte de stock: {error}")
+        return []
     finally:
         conexion.close()
