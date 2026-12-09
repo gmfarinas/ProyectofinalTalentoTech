@@ -38,7 +38,7 @@ def agregar_producto(categorias):
     # INGRESAR CATEGORIA
     categoria=input(f"Ingrese la categoria del producto {categorias}: ").lower().strip()
     while categoria=="" or categoria not in categorias:
-        categoria=input(f"{ROJO}Debe ingresar una categoría váxsida: ").lower().strip()    
+        categoria=input(f"{ROJO}Debe ingresar una categoría válida: ").lower().strip()    
     # INGRESAR PRECIO
     precio=input("Ingrese el precio del producto: ")
     while not precio.isdigit():
@@ -89,14 +89,14 @@ def buscar_producto(categorias):
         elif opcion=="2":
             nombre_a_buscar=input("Ingrese un nombre a buscar: ")
             while nombre_a_buscar=="":
-                nombre_a_buscar=input(f"{ROJO}Debe ingresar un nombre válido: ")
-            productos_encontrados=funciones_sql.buscar_registro_nombre(nombre_a_buscar)
+                nombre_a_buscar=input(f"{ROJO}Debe ingresar un nombre válido: ").lower().strip()
+            productos_encontrados=funciones_sql.buscar_registros_nombre(nombre_a_buscar)
             print(f"{VERDE}Se han encontrado {len(productos_encontrados)} productos que contienen '{nombre_a_buscar}': \n")
             listar_productos(productos_encontrados)
         elif opcion=="3":
             categoria_a_buscar=input(f"Ingrese una categoría válida {categorias}: ").lower().strip()
             while categoria_a_buscar=="" or categoria_a_buscar not in categorias:
-                    categoria_a_buscar=input(f"{ROJO}Debe ingresar una categoría válida: ") 
+                    categoria_a_buscar=input(f"{ROJO}Debe ingresar una categoría válida: ").lower().strip() 
             productos_encontrados=funciones_sql.buscar_registro_categoria(categoria_a_buscar)
             print(f"{VERDE}Se han encontrado {len(productos_encontrados)} productos de la categoría '{categoria_a_buscar}': \n")
             listar_productos(productos_encontrados)
@@ -115,16 +115,16 @@ def eliminar_producto():
       else:
         listar_productos(productos)
         ids_validos= [producto[0] for producto in productos]
-        eleccion=input("Elegir un ID de producto para eliminar: ")
+        eleccion=input("Elegir un ID de producto para eliminar: ").strip()
         validacion=validar_ingreso(eleccion,ids_validos)
         while not validacion:
-            eleccion=input(f"{ROJO}Debe ingresar un id valido: ")
+            eleccion=input(f"{ROJO}Debe ingresar un id valido: ").strip()
             validacion=validar_ingreso(eleccion,ids_validos)
         eleccion=int(eleccion)
         producto_elegido=funciones_sql.buscar_registro_id(eleccion)
         confirmacion=input(f"Está apunto de eliminar el producto '{producto_elegido[1]}' de la categoría '{producto_elegido[3]}', desea confirmar? (s/n): ").lower().strip()
         while confirmacion not in ("s","n"):
-            confirmacion=input(f"{ROJO}Debe ingresar una opción válida: ")
+            confirmacion=input(f"{ROJO}Debe ingresar una opción válida: ").lower().strip()
         if confirmacion=="s":
             if funciones_sql.eliminar_registro(eleccion):
                 print(f"{VERDE}El producto '{producto_elegido[1]}' ha sido borrado con éxito")
@@ -230,7 +230,7 @@ def actualizar_producto(categorias):
                 elif opcion=="5":
                     nueva_categoria=input(f"Ingrese la nueva categoria del producto {categorias}: ").lower().strip()
                     while nueva_categoria=="" or nueva_categoria not in categorias:
-                        nueva_categoria=input(F"{ROJO}Debe ingresar una categoría váxsida: ").lower().strip()
+                        nueva_categoria=input(F"{ROJO}Debe ingresar una categoría válida: ").lower().strip()
                     print(f"{VERDE}Se ha modificado la categoria de '{producto_elegido[1]}///{producto_elegido[3]}' por '{nueva_categoria}' ")
                     funciones_sql.actualizar_registro_categoria(id,nueva_categoria)
                     listar_productos(funciones_sql.obtener_registros())   
