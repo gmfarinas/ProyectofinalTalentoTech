@@ -3,6 +3,7 @@ import sqlite3
 
 def obtener_registros():
     conexion=conectar()
+    productos=[]
     try:
         
         cursor=conexion.cursor()
@@ -65,6 +66,7 @@ def buscar_id_nombre(nombre):
 
 def buscar_registro_nombre(nombre):
     conexion=conectar()
+    productos=[]
     try:
         cursor=conexion.cursor()
         cursor.execute("""
@@ -75,13 +77,13 @@ def buscar_registro_nombre(nombre):
         productos=cursor.fetchall()
     except sqlite3.Error as error:
         print(f"Error al obtener los productos: {error}\n")
-        productos=None
     finally:
         conexion.close()
     return productos
 
 def buscar_registro_categoria(categoria):
     conexion=conectar()
+    productos=[]
     try:
         cursor=conexion.cursor()
         cursor.execute("""
@@ -92,7 +94,6 @@ def buscar_registro_categoria(categoria):
         productos=cursor.fetchall()
     except sqlite3.Error as error:
         print(f"Error al obtener los productos: {error}\n")
-        productos=None
     finally:
         conexion.close()
     return productos

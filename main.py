@@ -50,5 +50,5 @@ def main():
     else:
         print("Ya realizaste muchos intentos, gracias por utilizar el programa.\n")
 
-main()
-
+if __name__ == "__main__":
+    main()
