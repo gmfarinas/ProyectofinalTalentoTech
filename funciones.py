@@ -87,7 +87,7 @@ def buscar_producto(categorias):
             else:
                 print(f"{ROJO}El producto no existe")
         elif opcion=="2":
-            nombre_a_buscar=input("Ingrese un nombre a buscar: ")
+            nombre_a_buscar=input("Ingrese un nombre a buscar: ").lower().strip()
             while nombre_a_buscar=="":
                 nombre_a_buscar=input(f"{ROJO}Debe ingresar un nombre válido: ").lower().strip()
             productos_encontrados=funciones_sql.buscar_registros_nombre(nombre_a_buscar)
@@ -149,6 +149,7 @@ def listar_productos(listado):
       """Muestra todos los productos de un listado en formato de tabla"""
       if len(listado)==0:
           print("No hay productos para mostrar.\n")
+          return
       console = Console()
 
       tabla = Table(title="Inventario de productos")
