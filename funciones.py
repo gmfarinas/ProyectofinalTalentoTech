@@ -190,9 +190,14 @@ def actualizar_producto(categorias):
                 6 - Volver al menú anterior\n\n""")
                 if opcion=="1":
                     nuevo_nombre=input("Ingrese el nuevo nombre del producto: ").lower().strip()
-                    while nuevo_nombre=="":
+                    nombre_existente=bool(funciones_sql.buscar_registro_nombre_exacto(nuevo_nombre))
+                    while nuevo_nombre=="" or nombre_existente:
+                        if nombre_existente: print(f"Ya existe un producto con el nombre {nuevo_nombre}. Vuelva a ingresar")
                         nuevo_nombre=input(f"{ROJO}Debe ingresar un nombre válido: ").lower().strip()
+                        nombre_existente= bool(funciones_sql.buscar_registro_nombre_exacto(nuevo_nombre))
+
                     print(f"{VERDE}Se ha modificado el nombre '{producto_elegido[1]}' por '{nuevo_nombre}' ")
+
                     funciones_sql.actualizar_registro_nombre(id,nuevo_nombre)
                     listar_productos(funciones_sql.obtener_registros())
                     break
@@ -239,7 +244,7 @@ def actualizar_producto(categorias):
 
 def reporte_stock():
     """Muestra un reporte los productos filtrados por una cantidad limite"""
-    limite=input("Ingrese un limite entero positivo: ")
+    limite=input("Ingrese un limite entero : ")
     while not limite.isdigit():
         limite=input(F"{ROJO}Debe ingresar un valor numérico valido: ")
     productos=funciones_sql.obtener_registros_stock(limite)

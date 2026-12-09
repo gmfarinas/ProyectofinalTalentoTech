@@ -64,7 +64,7 @@ def buscar_id_nombre(nombre):
     finally:
         conexion.close()
 
-def buscar_registro_nombre(nombre):
+def buscar_registros_nombre(nombre):
     conexion=conectar()
     productos=[]
     try:
@@ -80,6 +80,28 @@ def buscar_registro_nombre(nombre):
     finally:
         conexion.close()
     return productos
+
+def buscar_registro_nombre_exacto(nombre):
+    conexion = conectar()
+    producto = None
+
+    try:
+        cursor = conexion.cursor()
+        cursor.execute("""
+        SELECT * FROM productos
+        WHERE nombre = ?
+        """, (nombre,))
+
+        producto = cursor.fetchone()
+
+    except sqlite3.Error as error:
+        print(f"Error al obtener el producto: {error}\n")
+
+    finally:
+        conexion.close()
+
+    return producto
+
 
 def buscar_registro_categoria(categoria):
     conexion=conectar()
